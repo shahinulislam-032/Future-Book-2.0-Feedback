@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#304090">
+<title>Future Book-এ ভুল জানাও | Shikho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --indigo: #304090;
+    --indigo-700: #262F74;
+    --indigo-400: #6170B8;
+    --indigo-200: #BBBFE6;
+    --indigo-50: #F1F2FB;
+    --magenta: #C02080;
+    --coral: #E03050;
+    --coral-ink: #A1152F;
+    --coral-tint: #FCE8EC;
+    --green: #1E8E5A;
+    --green-tint: #E4F5EC;
+    --paper: #FFFFFF;
+    --canvas: #F4F5FA;
+    --ink-900: #0F1322;
+    --ink-700: #2C3048;
+    --ink-500: #5A5F76;
+    --ink-200: #BEC2D2;
+    --font: 'Poppins', 'Hind Siliguri', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Bengali', sans-serif;
+    --ease-out: cubic-bezier(.22, .61, .36, 1);
+    --spring: cubic-bezier(.34, 1.56, .64, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink-700);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  h1, h2, p { margin: 0; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .wrap { width: 100%; max-width: 560px; margin: 0 auto; padding: 0 16px; }
+
+  /* ---------- Header band ---------- */
+  .top { background: var(--indigo); color: var(--paper); padding: 28px 0 60px; }
+  .top-brand { font-size: 14px; font-weight: 600; color: var(--indigo-200); }
+  .top h1 { margin-top: 12px; font-size: 28px; line-height: 1.3; font-weight: 700; }
+  .top-lede { margin-top: 8px; font-size: 16px; color: #E3E5F6; max-width: 34em; }
+
+  /* ---------- The sheet ---------- */
+  .sheet {
+    position: relative;
+    margin-top: -36px;
+    margin-bottom: 40px;
+    background: var(--paper);
+    border-radius: 28px;
+    padding: 24px 20px 28px;
+    box-shadow: 0 16px 36px -16px rgba(48, 64, 144, .28);
+  }
+  .sec + .sec { margin-top: 32px; padding-top: 28px; border-top: 2px solid var(--indigo-50); }
+  .sec h2 { font-size: 20px; line-height: 1.4; font-weight: 700; color: var(--indigo); }
+
+  .notice {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--indigo-50);
+    color: var(--indigo-700);
+    font-size: 14px;
+  }
+
+  /* ---------- Fields ---------- */
+  .field { margin-top: 20px; }
+  .label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--ink-700); }
+  .label small { font-size: 14px; font-weight: 400; color: var(--ink-500); }
+  .hint { margin: -4px 0 8px; font-size: 14px; color: var(--ink-500); }
+  .err { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--coral-ink); }
+  .err:empty { display: none; }
+
+  .input, .select, .textarea {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    background: var(--paper);
+    border: 1.5px solid var(--ink-200);
+    border-radius: 12px;
+    transition: border-color 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+  }
+  .textarea { min-height: 96px; resize: vertical; }
+  .select {
+    appearance: none; -webkit-appearance: none;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%23304090' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+  .input::placeholder, .textarea::placeholder { color: var(--ink-200); }
+  .input:focus, .select:focus, .textarea:focus {
+    outline: none;
+    border-color: var(--indigo);
+    box-shadow: 0 0 0 3px var(--indigo-200);
+  }
+  .field.has-error .input, .field.has-error .select, .field.has-error .textarea { border-color: var(--coral); }
+
+  .pair { display: grid; grid-template-columns: 104px 1fr; gap: 12px; }
+  .pair .field { margin-top: 0; }
+  .narrow { max-width: 160px; }
+
+  /* ---------- Chips ---------- */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip span {
+    display: inline-flex; align-items: center;
+    min-height: 44px; padding: 0 16px;
+    border: 1.5px solid var(--ink-200);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink-700);
+    transition: background 140ms var(--ease-out), border-color 140ms var(--ease-out), color 140ms var(--ease-out);
+  }
+  .chip input:checked + span { background: var(--indigo); border-color: var(--indigo); color: var(--paper); }
+  .chips-seg .chip input:checked + span { background: var(--magenta); border-color: var(--magenta); }
+  .chip input:focus-visible + span { outline: 3px solid var(--indigo-200); outline-offset: 2px; }
+
+  /* ---------- Location slip: echoes the book's own chapter header ---------- */
+  .slip {
+    margin-top: 24px;
+    padding: 12px;
+    border-radius: 16px;
+    background: var(--indigo-50);
+  }
+  .slip-meta { font-size: 14px; font-weight: 600; color: var(--indigo-700); }
+  .slip-bar {
+    display: flex; align-items: stretch;
+    margin-top: 8px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--indigo);
+    color: var(--paper);
+    font-weight: 600;
+  }
+  .slip-ch { flex: none; padding: 8px 12px; border-right: 2px solid var(--paper); white-space: nowrap; }
+  .slip-title { flex: 1; min-width: 0; padding: 8px 12px; overflow-wrap: anywhere; }
+  .slip-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; min-height: 28px; }
+  .slip-seg {
+    padding: 2px 12px;
+    border-radius: 6px;
+    background: var(--magenta);
+    color: var(--paper);
+    font-size: 14px; font-weight: 600;
+  }
+  .slip-page { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--indigo-700); }
+  .slip .is-empty { opacity: .45; }
+
+  /* ---------- Photos ---------- */
+  .thumbs { display: flex; flex-wrap: wrap; gap: 12px; }
+  .thumbs:not(:empty) { margin-bottom: 12px; }
+  .thumb { position: relative; width: 96px; height: 96px; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; border: 1.5px solid var(--indigo-200); display: block; }
+  .thumb button {
+    position: absolute; top: -10px; right: -10px;
+    width: 32px; height: 32px; padding: 0;
+    border: 2px solid var(--paper); border-radius: 999px;
+    background: var(--ink-700); color: var(--paper);
+    font-size: 18px; line-height: 1; cursor: pointer;
+  }
+  .thumb button:focus-visible { outline: 3px solid var(--indigo-200); outline-offset: 2px; }
+  .photo-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 60px; padding: 12px 16px;
+    border: 1.5px dashed var(--indigo-400);
+    border-radius: 16px;
+    background: var(--indigo-50);
+    color: var(--indigo);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .photo-btn svg { flex: none; }
+  #photoInput:focus-visible + .photo-btn { outline: 3px solid var(--indigo-200); outline-offset: 2px; }
+  .field.has-error .photo-btn { border-color: var(--coral); }
+  .photo-btn.is-busy { opacity: .6; pointer-events: none; }
+
+  /* ---------- Saved identity ---------- */
+  .who-saved {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 16px; padding: 12px 16px;
+    border-radius: 16px;
+    background: var(--indigo-50);
+  }
+  .who-saved strong { display: block; color: var(--ink-900); font-weight: 600; }
+  .who-saved span { font-size: 14px; color: var(--ink-500); }
+  .link-btn {
+    flex: none; min-height: 44px; padding: 0 16px;
+    border: 1.5px solid var(--indigo); border-radius: 999px;
+    background: transparent; color: var(--indigo);
+    font-weight: 600; cursor: pointer;
+  }
+  .link-btn:focus-visible { outline: 3px solid var(--indigo-200); outline-offset: 2px; }
+
+  /* ---------- Send ---------- */
+  .send { margin-top: 32px; }
+  .alert {
+    margin-bottom: 16px; padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--coral-tint); color: var(--coral-ink);
+    font-size: 14px; font-weight: 600;
+  }
+  .btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; min-height: 56px; padding: 0 24px;
+    border: 0; border-radius: 999px;
+    background: var(--indigo); color: var(--paper);
+    font-size: 18px; font-weight: 600;
+    box-shadow: 0 12px 24px -10px rgba(48, 64, 144, .6);
+    cursor: pointer;
+    transition: background 140ms var(--ease-out), transform 140ms var(--ease-out);
+  }
+  .btn:hover { background: var(--indigo-700); }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 3px solid var(--indigo-200); outline-offset: 3px; }
+  .btn:disabled { background: var(--ink-200); color: var(--ink-500); box-shadow: none; cursor: default; }
+  .send-note { margin-top: 12px; font-size: 14px; color: var(--ink-500); text-align: center; }
+
+  /* ---------- Done ---------- */
+  .done { text-align: center; padding: 16px 0 4px; }
+  .done-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 72px; height: 72px; border-radius: 999px;
+    background: var(--green-tint); color: var(--green);
+    animation: pop 420ms var(--spring) both;
+  }
+  .done h2 { margin-top: 16px; font-size: 24px; line-height: 1.35; font-weight: 700; color: var(--indigo); }
+  .done-id-label { margin-top: 20px; font-size: 14px; color: var(--ink-500); }
+  .done-id {
+    display: inline-block; margin-top: 4px; padding: 8px 24px;
+    border-radius: 16px; background: var(--indigo-50); color: var(--indigo);
+    font-size: 28px; font-weight: 700; letter-spacing: .02em;
+  }
+  .done-text { margin: 16px auto 28px; max-width: 26em; }
+  @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  @media (min-width: 600px) {
+    .top { padding: 40px 0 72px; }
+    .top h1 { font-size: 36px; }
+    .sheet { padding: 32px 32px 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="top-brand">Shikho Future Book</p>
+    <h1>Future Book 2.0-এ ভুল পেয়েছো?</h1>
+    <p class="top-lede">আমাদের জানাও। তোমার পাঠানো ভুল ঠিক করেই ছাপা হবে পরের সংস্করণ।</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="sheet">
+
+    <p class="notice" id="previewNotice" hidden>
+      Preview mode: reports are not being saved. Paste your Apps Script web app URL into
+      <code>CONFIG.SCRIPT_URL</code> in this file to go live.
+    </p>
+
+    <noscript><p class="alert">এই ফর্ম চালাতে ব্রাউজারে JavaScript চালু রাখতে হবে।</p></noscript>
+
+    <!-- ================= FORM ================= -->
+    <form id="reportForm" novalidate autocomplete="on">
+
+      <section class="sec" aria-labelledby="h-where">
+        <h2 id="h-where">ভুলটা কোথায়?</h2>
+        <p>প্রতিবারে একটি করে ভুল পাঠাতে পারবে। আরও ভুল পেলে পুনরায় ফর্মটি পূরণ করো।</p>
+
+        <div class="field" id="f-class" role="radiogroup" aria-labelledby="l-class">
+          <span class="label" id="l-class">শ্রেণি</span>
+          <div class="chips" id="classChips"></div>
+          <p class="err" role="alert"></p>
+        </div>
+
+        <div class="field" id="f-subject">
+          <label class="label" for="subjectSelect" id="l-subject">বিষয়</label>
+          <select class="select" id="subjectSelect" hidden></select>
+          <input class="input" id="subjectText" type="text" maxlength="80" placeholder="যেমন: বিজ্ঞান" aria-labelledby="l-subject">
+          <p class="err" role="alert"></p>
+        </div>
+
+        <div class="field" id="f-chapter">
+          <div id="chapterPick" hidden>
+            <label class="label" for="chapterSelect">অধ্যায়</label>
+            <select class="select" id="chapterSelect"></select>
+          </div>
+          <div class="pair" id="chapterManual">
+            <div class="field">
+              <label class="label" for="chapNo">অধ্যায় নম্বর</label>
+              <input class="input" id="chapNo" type="text" inputmode="numeric" maxlength="4" placeholder="২">
+            </div>
+            <div class="field">
+              <label class="label" for="chapName">অধ্যায়ের নাম</label>
+              <input class="input" id="chapName" type="text" maxlength="120" placeholder="অধ্যায়ের শুরুতে যা লেখা">
+            </div>
+          </div>
+          <p class="err" role="alert"></p>
+        </div>
+
+        <div class="field" id="f-page">
+          <label class="label" for="page">পৃষ্ঠা নম্বর</label>
+          <input class="input narrow" id="page" type="text" inputmode="numeric" maxlength="4" placeholder="১১">
+          <p class="err" role="alert"></p>
+        </div>
+
+        <div class="slip" aria-hidden="true">
+          <p class="slip-meta is-empty" id="slipMeta">শ্রেণি আর বিষয় বেছে নাও</p>
+          <div class="slip-bar">
+            <span class="slip-ch is-empty" id="slipCh">অধ্যায়</span>
+            <span class="slip-title is-empty" id="slipTitle">অধ্যায়ের নাম</span>
+          </div>
+          <div class="slip-foot">
+            <span class="slip-page is-empty" id="slipPage">পৃষ্ঠা</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="h-what">
+        <h2 id="h-what">ভুলটা কী?</h2>
+
+        <div class="field" id="f-wrong">
+          <label class="label" for="wrong">কী ভুল আছে?</label>
+          <textarea class="textarea" id="wrong" maxlength="1500" placeholder="যেমন: ৩ নম্বর প্রশ্নের উত্তর (খ) দেওয়া আছে"></textarea>
+          <p class="err" role="alert"></p>
+        </div>
+
+        <div class="field" id="f-correct">
+          <label class="label" for="correct">সঠিকটা কী হবে? <small>(জানা থাকলে)</small></label>
+          <textarea class="textarea" id="correct" maxlength="1500" placeholder="যেমন: সঠিক উত্তর (গ)"></textarea>
+        </div>
+
+        <div class="field" id="f-photo">
+          <span class="label" id="l-photo">পৃষ্ঠার ছবি</span>
+          <p class="hint">ভুলের জায়গাটা যেন পরিষ্কার দেখা যায়। সর্বোচ্চ ২টা ছবি।</p>
+          <div class="thumbs" id="thumbs"></div>
+          <input class="sr-only" id="photoInput" type="file" accept="image/*" multiple aria-labelledby="l-photo">
+          <label class="photo-btn" id="photoBtn" for="photoInput">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <span id="photoBtnText">ছবি তোলো বা বেছে নাও</span>
+          </label>
+          <p class="err" role="alert"></p>
+        </div>
+
+        <!-- Honeypot: real students never see or fill this -->
+        <div class="sr-only" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+      </section>
+
+      <div class="send">
+        <p class="alert" id="sendError" role="alert" hidden></p>
+        <button class="btn" id="sendBtn" type="submit">ভুলটা পাঠাও</button>
+        <p class="send-note" id="sendNote" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <!-- ================= DONE ================= -->
+    <section class="done" id="done" hidden aria-live="polite">
+      <div class="done-mark" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <h2 tabindex="-1" id="doneTitle">ভুলটা পেয়েছি। ধন্যবাদ!</h2>
+      <p class="done-id-label">তোমার রিপোর্ট নম্বর</p>
+      <p class="done-id" id="doneId">FB-0000</p>
+      <p class="done-text">আমাদের টিম এটা যাচাই করবে। ভুল ঠিক হলে পরের সংস্করণে সংশোধন যাবে।</p>
+      <button class="btn" type="button" id="againBtn">আরেকটা ভুল পাঠাও</button>
+    </section>
+
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =====================================================================
+     CONFIG — the only part the team needs to edit
+     ===================================================================== */
+  var CONFIG = {
+    // Paste the web app URL from Apps Script (Deploy > Manage deployments). Ends in /exec
+    SCRIPT_URL: 'https://script.google.com/macros/s/AKfycby6XgqTjXKlpXEwBlxgyvgrTuuAgTqRRgK7yL3v5CdkeZG7-gPvlhkJwhD7jyrCyOdGsg/exec',
+    PHOTO_REQUIRED: true,
+    MAX_PHOTOS: 2,
+    PHOTO_MAX_SIDE: 1600,   // px, longest side after shrinking
+    PHOTO_QUALITY: 0.8      // JPEG quality, 0 to 1
+  };
+
+  // Used only if the subject list in the Sheet cannot be loaded: students type the subject name.
+  var FALLBACK_CLASSES = ['৬ষ্ঠ শ্রেণি', '৭ম শ্রেণি', '৮ম শ্রেণি', '৯ম শ্রেণি', '১০ম শ্রেণি'].map(function (n) {
+    return { name: n, subjects: [] };
+  });
+  // Used only in preview mode, to show how dropdowns behave once the Subjects tab is filled.
+  var PREVIEW_CLASSES = FALLBACK_CLASSES.map(function (c) {
+    return c.name !== '৭ম শ্রেণি' ? c : {
+      name: c.name,
+      subjects: [{ title: 'বিজ্ঞান', chapters: [{ no: '2', name: 'উদ্ভিদ ও প্রাণীর কোষীয় সংগঠন' }] }]
+    };
+  });
+
+  var configured = /^https:\/\/script\.google\.com\//.test(CONFIG.SCRIPT_URL);
+
+  /* ---------- small helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  var BN = '০১২৩৪৫৬৭৮৯';
+  function toEn(s) { return String(s == null ? '' : s).replace(/[০-৯]/g, function (d) { return BN.indexOf(d); }); }
+  function toBn(s) { return String(s == null ? '' : s).replace(/[0-9]/g, function (d) { return BN.charAt(+d); }); }
+  function clean(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function newId() { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); }
+
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem('fbm_' + k)); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem('fbm_' + k, JSON.stringify(v)); } catch (e) { /* storage blocked: carry on */ } }
+  };
+
+  /* ---------- state ---------- */
+  var classes = FALLBACK_CLASSES;
+  var photos = [];            // JPEG data URLs, already shrunk
+  var sending = false;
+  var clientId = newId();     // lets the server ignore an accidental double send of the same report
+
+  /* ---------- chips ---------- */
+  function renderChips(box, name, items, selected) {
+    box.textContent = '';
+    items.forEach(function (text) {
+      var label = document.createElement('label');
+      label.className = 'chip';
+      var input = document.createElement('input');
+      input.type = 'radio'; input.name = name; input.value = text;
+      if (text === selected) { input.checked = true; input.dataset.on = '1'; }
+      var span = document.createElement('span');
+      span.textContent = text;
+      label.appendChild(input); label.appendChild(span);
+      box.appendChild(label);
+    });
+  }
+  function picked(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  /* ---------- class > subject > chapter ---------- */
+  // The Sheet script sends each class's list under the name "books", and phones that opened the
+  // earlier version of this page saved it under that name too. Accept "subjects" or "books".
+  function normalizeClasses(list) {
+    if (!Array.isArray(list)) return [];
+    return list.map(function (c) {
+      c = c || {};
+      var items = c.subjects || c.books;
+      return {
+        name: clean(c.name),
+        subjects: (Array.isArray(items) ? items : []).map(function (s) {
+          s = s || {};
+          return { title: clean(s.title || s.name), chapters: Array.isArray(s.chapters) ? s.chapters : [] };
+        }).filter(function (s) { return s.title; })
+      };
+    }).filter(function (c) { return c.name; });
+  }
+
+  function currentClass() {
+    var name = picked('cls');
+    for (var i = 0; i < classes.length; i++) if (classes[i].name === name) return classes[i];
+    return null;
+  }
+  function currentSubject() {
+    var cls = currentClass();
+    if (!cls || !cls.subjects.length) return null;
+    var title = $('subjectSelect').value;
+    for (var i = 0; i < cls.subjects.length; i++) if (cls.subjects[i].title === title) return cls.subjects[i];
+    return null;
+  }
+
+  function renderClasses(keepClass, keepSubject, keepChapNo) {
+    renderChips($('classChips'), 'cls', classes.map(function (c) { return c.name; }), keepClass);
+    renderSubjects(keepSubject, keepChapNo);
+  }
+
+  function renderSubjects(keepSubject, keepChapNo) {
+    var cls = currentClass();
+    var sel = $('subjectSelect'), txt = $('subjectText');
+    var hasList = !!(cls && cls.subjects.length);
+    sel.hidden = !hasList; txt.hidden = hasList;
+    $('l-subject').setAttribute('for', hasList ? 'subjectSelect' : 'subjectText');
+    if (hasList) {
+      sel.textContent = '';
+      sel.appendChild(new Option('বিষয় বেছে নাও', ''));
+      cls.subjects.forEach(function (s) { sel.appendChild(new Option(s.title, s.title)); });
+      sel.value = '';
+      if (keepSubject) sel.value = keepSubject;
+      if (sel.selectedIndex < 0) sel.value = '';
+    } else if (keepSubject && !txt.value) {
+      txt.value = keepSubject;
+    }
+    renderChapters(keepChapNo);
+  }
+
+  function renderChapters(keepChapNo) {
+    var subject = currentSubject();
+    var hasList = !!(subject && subject.chapters.length);
+    $('chapterPick').hidden = !hasList;
+    $('chapterManual').hidden = hasList;
+    if (hasList) {
+      var sel = $('chapterSelect');
+      sel.textContent = '';
+      sel.appendChild(new Option('অধ্যায় বেছে নাও', ''));
+      subject.chapters.forEach(function (ch, i) {
+        var text = (ch.no ? 'অধ্যায় ' + toBn(ch.no) : '') + (ch.no && ch.name ? ': ' : '') + (ch.name || '');
+        var opt = new Option(text, String(i));
+        if (keepChapNo && String(ch.no) === String(keepChapNo)) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+    updateSlip();
+  }
+
+  function chapterValue() {
+    var subject = currentSubject();
+    if (subject && subject.chapters.length) {
+      var ch = subject.chapters[+$('chapterSelect').value];
+      return $('chapterSelect').value === '' || !ch ? { no: '', name: '' } : { no: String(ch.no || ''), name: String(ch.name || '') };
+    }
+    return { no: clean(toEn($('chapNo').value)), name: clean($('chapName').value) };
+  }
+  function subjectValue() {
+    return $('subjectSelect').hidden ? clean($('subjectText').value) : $('subjectSelect').value;
+  }
+
+  /* ---------- location slip ---------- */
+  function setSlip(el, text, fallback) {
+    el.textContent = text || fallback;
+    el.classList.toggle('is-empty', !text);
+  }
+  function updateSlip() {
+    var ch = chapterValue();
+    var where = [picked('cls'), subjectValue()].filter(Boolean).join(', ');
+    var page = clean(toEn($('page').value));
+    setSlip($('slipMeta'), where, 'শ্রেণি আর বিষয় বেছে নাও');
+    setSlip($('slipCh'), ch.no ? 'অধ্যায় ' + toBn(ch.no) : '', 'অধ্যায়');
+    setSlip($('slipTitle'), ch.name, 'অধ্যায়ের নাম');
+    setSlip($('slipPage'), page ? 'পৃষ্ঠা ' + toBn(page) : '', 'পৃষ্ঠা');
+  }
+
+  /* ---------- photos ---------- */
+  function loadImage(url) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = reject;
+      img.src = url;
+    });
+  }
+  function shrink(file) {
+    var url = URL.createObjectURL(file);
+    return loadImage(url).then(function (img) {
+      var w = img.naturalWidth, h = img.naturalHeight;
+      var scale = Math.min(1, CONFIG.PHOTO_MAX_SIDE / Math.max(w, h));
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(w * scale));
+      canvas.height = Math.max(1, Math.round(h * scale));
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      var q = CONFIG.PHOTO_QUALITY;
+      var data = canvas.toDataURL('image/jpeg', q);
+      while (data.length > 1200000 && q > 0.4) { q -= 0.15; data = canvas.toDataURL('image/jpeg', q); }
+      return data;
+    }).finally(function () { URL.revokeObjectURL(url); });
+  }
+  function renderThumbs() {
+    var box = $('thumbs');
+    box.textContent = '';
+    photos.forEach(function (data, i) {
+      var wrap = document.createElement('div');
+      wrap.className = 'thumb';
+      var img = document.createElement('img');
+      img.src = data; img.alt = 'ছবি ' + toBn(i + 1);
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.textContent = '×';
+      btn.setAttribute('aria-label', 'ছবি ' + toBn(i + 1) + ' সরাও');
+      btn.addEventListener('click', function () { photos.splice(i, 1); renderThumbs(); });
+      wrap.appendChild(img); wrap.appendChild(btn);
+      box.appendChild(wrap);
+    });
+    var full = photos.length >= CONFIG.MAX_PHOTOS;
+    $('photoBtn').hidden = full;
+    $('photoInput').disabled = full;
+    $('photoBtnText').textContent = photos.length ? 'আরেকটা ছবি দাও' : 'ছবি তোলো বা বেছে নাও';
+  }
+  function onPhotosChosen(e) {
+    var files = Array.prototype.slice.call(e.target.files || []);
+    e.target.value = '';
+    if (!files.length) return;
+    var room = CONFIG.MAX_PHOTOS - photos.length;
+    files = files.slice(0, room);
+    setError('f-photo', '');
+    $('photoBtn').classList.add('is-busy');
+    $('photoBtnText').textContent = 'ছবি তৈরি হচ্ছে…';
+    var failed = false;
+    files.reduce(function (chain, file) {
+      return chain.then(function () {
+        return shrink(file).then(function (data) { photos.push(data); }, function () { failed = true; });
+      });
+    }, Promise.resolve()).then(function () {
+      $('photoBtn').classList.remove('is-busy');
+      renderThumbs();
+      if (failed) setError('f-photo', 'এই ছবিটা খোলা যাচ্ছে না। অন্য একটা ছবি দাও।');
+    });
+  }
+
+  /* ---------- validation ---------- */
+  function setError(fieldId, msg) {
+    var f = $(fieldId);
+    var err = f.querySelector(':scope > .err');
+    f.classList.toggle('has-error', !!msg);
+    if (err) err.textContent = msg || '';
+  }
+
+  function collect() {
+    var ch = chapterValue();
+    var data = {
+      clientId: clientId,
+      class: picked('cls'),
+      subject: subjectValue(),
+      chapterNo: ch.no,
+      chapterName: ch.name,
+      page: clean(toEn($('page').value)),
+      wrong: $('wrong').value.trim(),
+      correct: $('correct').value.trim(),
+      website: $('website').value,
+      photos: photos.map(function (d) { return d.split(',')[1]; })
+    };
+    var errors = [];
+    function check(fieldId, bad, msg, focusId) {
+      setError(fieldId, bad ? msg : '');
+      if (bad) errors.push(focusId || fieldId);
+    }
+    var listChapter = !$('chapterPick').hidden;
+    check('f-class', !data.class, 'তোমার শ্রেণি বেছে নাও।');
+    check('f-subject', !data.subject, $('subjectSelect').hidden ? 'বিষয়ের নাম লেখো।' : 'বিষয় বেছে নাও।', $('subjectSelect').hidden ? 'subjectText' : 'subjectSelect');
+    check('f-chapter', listChapter ? !data.chapterNo && !data.chapterName : !/^\d{1,3}$/.test(data.chapterNo) || !data.chapterName,
+      listChapter ? 'অধ্যায় বেছে নাও।' : 'অধ্যায় নম্বর সংখ্যায় লেখো, সাথে অধ্যায়ের নাম।',
+      listChapter ? 'chapterSelect' : (/^\d{1,3}$/.test(data.chapterNo) ? 'chapName' : 'chapNo'));
+    check('f-page', !/^\d{1,4}$/.test(data.page) || +data.page < 1, 'পৃষ্ঠা নম্বর সংখ্যায় লেখো।', 'page');
+    check('f-wrong', data.wrong.length < 5, 'ভুলটা কী, একটু লিখে দাও।', 'wrong');
+    check('f-photo', CONFIG.PHOTO_REQUIRED && !data.photos.length, 'অন্তত একটা ছবি দাও।', 'photoInput');
+    return { data: data, errors: errors };
+  }
+
+  /* ---------- network ---------- */
+  function post(payload) {
+    if (!configured) {
+      return wait(900).then(function () { return { ok: true, id: 'FB-0000' }; });
+    }
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 60000);
+    // text/plain keeps this a "simple" request, which Apps Script web apps accept cross-origin.
+    return fetch(CONFIG.SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    }).then(function (res) { return res.text(); })
+      .then(function (text) { return JSON.parse(text); })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  function loadSubjects(keep) {
+    if (!configured) return;
+    // "action=books" is the request name the Sheet script answers to. Leave it as it is.
+    fetch(CONFIG.SCRIPT_URL + '?action=books')
+      .then(function (res) { return res.json(); })
+      .then(function (j) {
+        var fresh = normalizeClasses(j && j.ok && j.classes);
+        if (!fresh.length) return;
+        classes = fresh;
+        store.set('books', classes);
+        // Re-draw with the fresh list, keeping whatever the student already picked.
+        var ch = chapterValue();
+        renderClasses(picked('cls') || keep.class, subjectValue() || keep.subject, ch.no || keep.chapterNo);
+      })
+      .catch(function () { /* keep the cached or fallback list */ });
+  }
+
+  /* ---------- submit ---------- */
+  function onSubmit(e) {
+    e.preventDefault();
+    if (sending) return;
+    $('sendError').hidden = true;
+
+    var result = collect();
+    if (result.errors.length) {
+      var first = $(result.errors[0]);
+      var target = first.matches('input, select, textarea') ? first : (first.querySelector('input, select, textarea') || first);
+      first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      try { target.focus({ preventScroll: true }); } catch (err) { /* older browsers */ }
+      return;
+    }
+
+    sending = true;
+    $('sendBtn').disabled = true;
+    $('sendBtn').textContent = 'পাঠানো হচ্ছে…';
+    $('sendNote').textContent = 'ছবিসহ পাঠাতে কয়েক সেকেন্ড লাগতে পারে।';
+
+    post(result.data).then(function (res) {
+      if (!res || !res.ok) {
+        throw { friendly: (res && res.message) || '' };
+      }
+      store.set('loc', { class: result.data.class, subject: result.data.subject, chapterNo: result.data.chapterNo, chapterName: result.data.chapterName });
+      showDone(res.id);
+    }).catch(function (err) {
+      $('sendError').textContent = (err && err.friendly) ||
+        'পাঠানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করো। তোমার লেখা ঠিকই আছে।';
+      $('sendError').hidden = false;
+    }).then(function () {
+      sending = false;
+      $('sendBtn').disabled = false;
+      $('sendBtn').textContent = 'ভুলটা পাঠাও';
+      $('sendNote').textContent = '';
+    });
+  }
+
+  function showDone(id) {
+    $('doneId').textContent = id || '';
+    $('reportForm').hidden = true;
+    $('done').hidden = false;
+    window.scrollTo(0, 0);
+    try { $('doneTitle').focus({ preventScroll: true }); } catch (e) { /* older browsers */ }
+  }
+
+  function startAnother() {
+    // Keep class, subject and chapter: the next mistake is usually nearby. Clear the rest.
+    clientId = newId();
+    photos = []; renderThumbs();
+    $('page').value = ''; $('wrong').value = ''; $('correct').value = '';
+    ['f-class', 'f-subject', 'f-chapter', 'f-page', 'f-wrong', 'f-photo'].forEach(function (f) { setError(f, ''); });
+    updateSlip();
+    $('done').hidden = true;
+    $('reportForm').hidden = false;
+    window.scrollTo(0, 0);
+    $('page').focus();
+  }
+
+  /* ---------- start ---------- */
+  function init() {
+    $('previewNotice').hidden = configured;
+
+    var cached = normalizeClasses(store.get('books'));
+    classes = configured ? (cached.length ? cached : FALLBACK_CLASSES) : PREVIEW_CLASSES;
+
+    var loc = store.get('loc') || {};
+    if (!loc.subject && loc.book) loc.subject = loc.book;   // saved by the earlier version of this page
+    renderClasses(loc.class, loc.subject, loc.chapterNo);
+    if (!$('chapterManual').hidden && loc.chapterNo) {
+      $('chapNo').value = loc.chapterNo; $('chapName').value = loc.chapterName || '';
+    }
+    renderThumbs();
+    updateSlip();
+    loadSubjects(loc);
+
+    $('classChips').addEventListener('change', function () { setError('f-class', ''); renderSubjects(); });
+    $('subjectSelect').addEventListener('change', function () { setError('f-subject', ''); renderChapters(); });
+    $('chapterSelect').addEventListener('change', function () { setError('f-chapter', ''); updateSlip(); });
+    ['subjectText', 'chapNo', 'chapName', 'page'].forEach(function (id) { $(id).addEventListener('input', updateSlip); });
+    // An error message goes away as soon as the student starts fixing that field.
+    [['subjectText', 'f-subject'], ['chapNo', 'f-chapter'], ['chapName', 'f-chapter'], ['page', 'f-page'],
+     ['wrong', 'f-wrong']].forEach(function (pair) {
+      $(pair[0]).addEventListener('input', function () { setError(pair[1], ''); });
+    });
+
+    $('photoInput').addEventListener('change', onPhotosChosen);
+    $('reportForm').addEventListener('submit', onSubmit);
+    $('againBtn').addEventListener('click', startAnother);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
